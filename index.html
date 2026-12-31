@@ -3,308 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Homepage — 10 Detail Cards</title>
+  <title>Shivam Soni — Full Stack Engineer</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    /* Subtle custom polish on top of Tailwind CSS */
-    body {
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .bento-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .bento-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12);
-    }
-  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white font-bold shadow-sm">
-          NV
-        </span>
-        <div>
-          <span class="font-bold text-lg tracking-tight text-slate-900">Northwind Ventures</span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-            Active Business Hub
-          </span>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-amber-50/40 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+
+  <!-- Top Accent Bar -->
+  <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-sky-500 via-emerald-500 to-amber-500"></div>
+
+  <!-- Header / Hero Section -->
+  <header class="relative overflow-hidden border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
+    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-3xl space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
+              <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Currently Working • April 2025 – Present (December 2026)
+            </span>
+            <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+              Department: Development (CSE)
+            </span>
+          </div>
+
+          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            Shivam Soni
+          </h1>
+
+          <p class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-600 sm:text-xl">
+            Full Stack Engineer (Software Engineering)
+          </p>
+
+          <p class="text-base leading-relaxed text-slate-600">
+            Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh
+          </p>
+
+          <blockquote class="border-l-4 border-amber-400 bg-amber-50/70 py-2.5 px-4 rounded-r-lg text-sm font-medium italic text-slate-700 sm:text-base">
+            “Building Innovative Solutions for a Smarter Tomorrow...”
+          </blockquote>
+        </div>
+
+        <!-- Quick Metadata Card -->
+        <div class="w-full lg:w-80 shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">&lt;/&gt; Role Snapshot</span>
+            <span class="rounded bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700 border border-sky-200">Active</span>
+          </div>
+          <dl class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Designation</dt>
+              <dd class="font-semibold text-slate-800 text-right">Full Stack Engineer</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Department</dt>
+              <dd class="font-semibold text-indigo-700 text-right">Development (CSE)</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Joining Date</dt>
+              <dd class="font-semibold text-slate-800 text-right">April 2025</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-500">Working Period</dt>
+              <dd class="font-semibold text-emerald-700 text-right">Apr 2025 – Dec 2026</dd>
+            </div>
+            <div class="pt-1 border-t border-slate-100">
+              <dt class="text-xs text-slate-500 mb-0.5">Organization</dt>
+              <dd class="font-semibold text-slate-800 leading-snug">
+                Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, MP
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#overview" class="hover:text-slate-900 transition">Overview</a>
-        <a href="#cards" class="hover:text-slate-900 transition">Business Cards</a>
-        <a href="#contact" class="hover:text-slate-900 transition">Contact</a>
-      </nav>
-
-      <a href="#contact" class="text-sm font-semibold px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
-        Book a Call
-      </a>
     </div>
   </header>
 
-  <!-- Homepage Hero / Business Summary -->
-  <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-2">
-            Company Homepage &amp; Operations Snapshot
-          </p>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-            Modern commerce, logistics, and customer solutions under one roof.
-          </h1>
-          <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Explore our 10 core business pillars below—covering revenue performance, core offerings,
-            team capacity, regional hubs, sustainability, security, and client satisfaction.
-          </p>
+  <!-- Main Content -->
+  <main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+
+    <!-- Professional Experience & Responsibilities -->
+    <section aria-labelledby="experience-heading" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Career &amp; Engineering</span>
+          <h2 id="experience-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+            Professional Experience &amp; Responsibilities
+          </h2>
+        </div>
+        <span class="inline-flex items-center rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-semibold text-indigo-700">
+          GGITS • April 2025 – Present (December 2026)
+        </span>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
+        <p class="text-base leading-relaxed text-slate-700">
+          Working as a <strong class="font-semibold text-slate-900">Full Stack Engineer (Software Engineering)</strong> in the
+          <strong class="font-semibold text-indigo-700">Development (CSE)</strong> department at
+          <strong class="font-semibold text-slate-900">Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh</strong>,
+          primarily involved in the development, maintenance, deployment, and management of various college software systems and applications.
+        </p>
+
+        <!-- Key Responsibilities Grid -->
+        <div>
+          <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Key Responsibilities</h3>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 transition hover:border-indigo-300 hover:bg-indigo-50">
+              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">01</div>
+              <h4 class="font-semibold text-slate-900">College ERP Software</h4>
+              <p class="mt-1 text-sm text-slate-600">
+                Development and maintenance of college ERP software supporting daily academic and administrative workflows.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-sky-100 bg-sky-50/50 p-4 transition hover:border-sky-300 hover:bg-sky-50">
+              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold text-sm">02</div>
+              <h4 class="font-semibold text-slate-900">Live Production Servers</h4>
+              <p class="mt-1 text-sm text-slate-600">
+                Deployment and management of applications on live production servers for reliable institutional operations.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 transition hover:border-emerald-300 hover:bg-emerald-50">
+              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-sm">03</div>
+              <h4 class="font-semibold text-slate-900">Student Dev &amp; Deployment Training</h4>
+              <p class="mt-1 text-sm text-slate-600">
+                Providing practical, production-level software development &amp; deployment training to students.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-amber-100 bg-amber-50/60 p-4 transition hover:border-amber-300 hover:bg-amber-50">
+              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white font-bold text-sm">04</div>
+              <h4 class="font-semibold text-slate-900">Testing &amp; Server Mentorship</h4>
+              <p class="mt-1 text-sm text-slate-600">
+                Training students for software testing and live server management with hands-on guidance.
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4 transition hover:border-violet-300 hover:bg-violet-50 md:col-span-2 lg:col-span-2">
+              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white font-bold text-sm">05</div>
+              <h4 class="font-semibold text-slate-900">Institutional Modules Management</h4>
+              <p class="mt-1 text-sm text-slate-600">
+                Managing and maintaining various institutional modules across campus operations.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 shrink-0">
-          <div class="rounded-xl bg-blue-50 border border-blue-200 p-3.5">
-            <div class="text-xs font-medium text-blue-700">Founded</div>
-            <div class="text-lg font-bold text-blue-950 mt-0.5">2019</div>
-          </div>
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5">
-            <div class="text-xs font-medium text-emerald-700">Clients</div>
-            <div class="text-lg font-bold text-emerald-950 mt-0.5">1,420+</div>
-          </div>
-          <div class="col-span-2 sm:col-span-1 rounded-xl bg-amber-50 border border-amber-200 p-3.5">
-            <div class="text-xs font-medium text-amber-700">Rating</div>
-            <div class="text-lg font-bold text-amber-950 mt-0.5">4.9 / 5.0</div>
+        <!-- Institutional Modules Showcase -->
+        <div class="pt-2">
+          <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-500">Managed Institutional Modules</h3>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="flex items-center gap-3 rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50 to-white p-3.5 shadow-2xs">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-rose-500"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">HRMS</p>
+                <p class="text-xs text-slate-600">Human Resource Management System</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-cyan-200/80 bg-gradient-to-r from-cyan-50 to-white p-3.5 shadow-2xs">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-cyan-500"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Student Attendance</p>
+                <p class="text-xs text-slate-600">Student Attendance Management</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50 to-white p-3.5 shadow-2xs">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-teal-500"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Admission &amp; Counselling</p>
+                <p class="text-xs text-slate-600">Admissions &amp; Counselling Workflow</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 rounded-xl border border-purple-200/80 bg-gradient-to-r from-purple-50 to-white p-3.5 shadow-2xs">
+              <span class="h-3 w-3 shrink-0 rounded-full bg-purple-500"></span>
+              <div>
+                <p class="text-sm font-bold text-slate-900">Permissions &amp; Access</p>
+                <p class="text-xs text-slate-600">Staff Permissions &amp; Access Control Management</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 10 Distinct Business Detail Cards (Using All Major Tailwind Color Families) -->
-  <main id="cards" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="flex items-center justify-between mb-5">
-      <h2 class="text-xl font-bold text-slate-900">Business Details (10 Cards)</h2>
-      <span class="text-xs font-medium text-slate-500">10 color-coded modules</span>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-      <!-- Card 1: RED — Priority Alerts & SLA -->
-      <article class="bento-card rounded-2xl bg-red-50/90 border border-red-200 p-6 flex flex-col justify-between">
+    <!-- GATE Examination Qualifications -->
+    <section aria-labelledby="gate-heading" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
         <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-red-600 text-white">
-              01 · Red
-            </span>
-            <span class="text-xs font-semibold text-red-700">Priority SLA</span>
-          </div>
-          <h3 class="text-lg font-bold text-red-950">24/7 Incident &amp; Support Desk</h3>
-          <p class="mt-2 text-sm text-red-900/80 leading-relaxed">
-            Dedicated escalation channel with under-15-minute response times for mission-critical client systems.
-          </p>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">National Competitive Exams</span>
+          <h2 id="gate-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+            GATE Examination Qualifications
+          </h2>
         </div>
-        <div class="mt-5 pt-4 border-t border-red-200/80 flex items-center justify-between text-xs font-semibold text-red-800">
-          <span>Target Response: &lt; 15m</span>
-          <span>99.98% Uptime</span>
-        </div>
-      </article>
-
-      <!-- Card 2: ORANGE — Fulfilment & Logistics -->
-      <article class="bento-card rounded-2xl bg-orange-50/90 border border-orange-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-orange-600 text-white">
-              02 · Orange
-            </span>
-            <span class="text-xs font-semibold text-orange-700">Supply Chain</span>
-          </div>
-          <h3 class="text-lg font-bold text-orange-950">Order Fulfilment &amp; Dispatch</h3>
-          <p class="mt-2 text-sm text-orange-900/80 leading-relaxed">
-            Same-day warehouse picking, packaging, and multi-carrier shipping across regional distribution centers.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-orange-200/80 flex items-center justify-between text-xs font-semibold text-orange-800">
-          <span>Same-Day Cutoff: 4 PM</span>
-          <span>38,500 Orders/mo</span>
-        </div>
-      </article>
-
-      <!-- Card 3: AMBER — Revenue & Pricing -->
-      <article class="bento-card rounded-2xl bg-amber-50/90 border border-amber-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-500 text-slate-950">
-              03 · Amber
-            </span>
-            <span class="text-xs font-semibold text-amber-800">Commercials</span>
-          </div>
-          <h3 class="text-lg font-bold text-amber-950">Transparent Plans &amp; Billing</h3>
-          <p class="mt-2 text-sm text-amber-900/80 leading-relaxed">
-            Flexible monthly and annual packages with itemized invoicing, volume discounts, and zero hidden fees.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-amber-200/80 flex items-center justify-between text-xs font-semibold text-amber-900">
-          <span>Annual Savings: Up to 20%</span>
-          <span>Net-30 Terms</span>
-        </div>
-      </article>
-
-      <!-- Card 4: YELLOW — Highlights & Recognition -->
-      <article class="bento-card rounded-2xl bg-yellow-50/90 border border-yellow-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-yellow-400 text-slate-950">
-              04 · Yellow
-            </span>
-            <span class="text-xs font-semibold text-yellow-800">Milestones</span>
-          </div>
-          <h3 class="text-lg font-bold text-yellow-950">Awards &amp; Client Spotlight</h3>
-          <p class="mt-2 text-sm text-yellow-900/80 leading-relaxed">
-            Recognized for fast onboarding and measurable ROI across retail, healthcare, and B2B service partners.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-yellow-200/80 flex items-center justify-between text-xs font-semibold text-yellow-900">
-          <span>NPS Score: 74</span>
-          <span>94% Renewal Rate</span>
-        </div>
-      </article>
-
-      <!-- Card 5: EMERALD — Growth & Sustainability -->
-      <article class="bento-card rounded-2xl bg-emerald-50/90 border border-emerald-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-600 text-white">
-              05 · Emerald
-            </span>
-            <span class="text-xs font-semibold text-emerald-700">Impact</span>
-          </div>
-          <h3 class="text-lg font-bold text-emerald-950">Sustainable Operations</h3>
-          <p class="mt-2 text-sm text-emerald-900/80 leading-relaxed">
-            Recyclable packaging materials, low-emission route planning, and paperless digital workflows.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-emerald-200/80 flex items-center justify-between text-xs font-semibold text-emerald-800">
-          <span>Recyclable Pack: 96%</span>
-          <span>Paperless Billing</span>
-        </div>
-      </article>
-
-      <!-- Card 6: TEAL — Operations & Quality -->
-      <article class="bento-card rounded-2xl bg-teal-50/90 border border-teal-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-teal-600 text-white">
-              06 · Teal
-            </span>
-            <span class="text-xs font-semibold text-teal-700">Quality Assurance</span>
-          </div>
-          <h3 class="text-lg font-bold text-teal-950">Standards &amp; Compliance</h3>
-          <p class="mt-2 text-sm text-teal-900/80 leading-relaxed">
-            Audited workflows, quality inspections at every stage, and clear documentation for partner audits.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-teal-200/80 flex items-center justify-between text-xs font-semibold text-teal-800">
-          <span>Defect Rate: &lt; 0.2%</span>
-          <span>Quarterly Audits</span>
-        </div>
-      </article>
-
-      <!-- Card 7: CYAN — Connectivity & Integrations -->
-      <article class="bento-card rounded-2xl bg-cyan-50/90 border border-cyan-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-cyan-600 text-white">
-              07 · Cyan
-            </span>
-            <span class="text-xs font-semibold text-cyan-700">Ecosystem</span>
-          </div>
-          <h3 class="text-lg font-bold text-cyan-950">API &amp; Tool Integrations</h3>
-          <p class="mt-2 text-sm text-cyan-900/80 leading-relaxed">
-            Real-time webhooks, inventory sync, and connectors for CRM, accounting, and ERP platforms.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-cyan-200/80 flex items-center justify-between text-xs font-semibold text-cyan-800">
-          <span>45+ Connectors</span>
-          <span>Real-Time Sync</span>
-        </div>
-      </article>
-
-      <!-- Card 8: BLUE — Headquarters & Presence -->
-      <article class="bento-card rounded-2xl bg-blue-50/90 border border-blue-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-600 text-white">
-              08 · Blue
-            </span>
-            <span class="text-xs font-semibold text-blue-700">Locations</span>
-          </div>
-          <h3 class="text-lg font-bold text-blue-950">Regional Offices &amp; Hubs</h3>
-          <p class="mt-2 text-sm text-blue-900/80 leading-relaxed">
-            Coordinated teams operating across metro business hubs with hybrid client meeting spaces.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-blue-200/80 flex items-center justify-between text-xs font-semibold text-blue-800">
-          <span>6 Regional Hubs</span>
-          <span>Mon–Sat Hours</span>
-        </div>
-      </article>
-
-      <!-- Card 9: INDIGO / PURPLE — Leadership & Talent -->
-      <article class="bento-card rounded-2xl bg-indigo-50/90 border border-indigo-200 p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-600 text-white">
-              09 · Indigo
-            </span>
-            <span class="text-xs font-semibold text-indigo-700">People &amp; Culture</span>
-          </div>
-          <h3 class="text-lg font-bold text-indigo-950">Leadership &amp; Specialists</h3>
-          <p class="mt-2 text-sm text-indigo-900/80 leading-relaxed">
-            Cross-functional account managers, analysts, and specialists paired directly with every client.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-indigo-200/80 flex items-center justify-between text-xs font-semibold text-indigo-800">
-          <span>145 Team Members</span>
-          <span>Dedicated Lead</span>
-        </div>
-      </article>
-
-      <!-- Card 10: VIOLET / PURPLE / ROSE — Partnerships & Contact -->
-      <article class="bento-card rounded-2xl bg-purple-50/90 border border-purple-200 p-6 flex flex-col justify-between md:col-span-2 xl:col-span-1">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-purple-600 text-white">
-              10 · Purple
-            </span>
-            <span class="text-xs font-semibold text-purple-700">Partnerships</span>
-          </div>
-          <h3 class="text-lg font-bold text-purple-950">Custom Proposals &amp; Alliances</h3>
-          <p class="mt-2 text-sm text-purple-900/80 leading-relaxed">
-            Tailored enterprise rollouts, white-label programs, and co-marketing partnerships built to scale.
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-purple-200/80 flex items-center justify-between text-xs font-semibold text-purple-800">
-          <span>hello@northwind.example</span>
-          <span>Custom Quotes</span>
-        </div>
-      </article>
-    </div>
-
-    <!-- Extra accent strip touching Pink & Rose on the light page -->
-    <div id="contact" class="mt-8 rounded-2xl bg-white border border-slate-200 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <span class="h-3 w-3 rounded-full bg-pink-500"></span>
-        <span class="h-3 w-3 rounded-full bg-rose-500"></span>
-        <p class="text-sm text-slate-700">
-          <strong class="text-slate-900">Want tailored business details?</strong> Share your industry, team size, or goals and we can customize the copy and data.
+        <p class="text-xs font-medium text-slate-500">
+          GATE 2024 – DSAI | GATE 2025 – CSE | GATE 2026 – CSE
         </p>
       </div>
-      <a href="#overview" class="inline-flex items-center justify-center text-sm font-semibold px-4 py-2 rounded-lg bg-rose-600 text-white hover:bg-rose-700 transition shrink-0">
-        Back to Top
-      </a>
-    </div>
+
+      <!-- Summary Banner -->
+      <div class="grid grid-cols-1 gap-4 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50 via-white to-indigo-50 p-5 sm:grid-cols-3 shadow-sm">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Exams Qualified / Attempted</p>
+          <p class="mt-1 font-mono text-lg font-bold text-slate-900">2024 (DSAI) • 2025 (CSE) • 2026 (CSE)</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Marks (2024 / 2025 / 2026)</p>
+          <p class="mt-1 font-mono text-lg font-bold text-indigo-700">35.00 / 41.65 / 28.72</p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">All India Rank (2024 / 2025 / 2026)</p>
+          <p class="mt-1 font-mono text-lg font-bold text-emerald-700">7,686 / 8,217 / 32,932</p>
+        </div>
+      </div>
+
+      <!-- Individual GATE Cards -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <!-- GATE 2024 -->
+        <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">GATE 2024</span>
+              <span class="font-mono text-xs font-semibold text-sky-600">DSAI</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Data Science &amp; Artificial Intelligence</h3>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+            <div class="rounded-xl bg-sky-50/70 p-3">
+              <p class="text-xs font-medium text-slate-500">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-sky-700">35.00</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs font-medium text-slate-500">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-900">7,686</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GATE 2025 -->
+        <div class="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm flex flex-col justify-between ring-1 ring-indigo-100">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">GATE 2025</span>
+              <span class="font-mono text-xs font-semibold text-indigo-600">CSE</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Computer Science &amp; Engineering</h3>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+            <div class="rounded-xl bg-indigo-50/70 p-3">
+              <p class="text-xs font-medium text-slate-500">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-indigo-700">41.65</p>
+            </div>
+            <div class="rounded-xl bg-emerald-50/70 p-3">
+              <p class="text-xs font-medium text-slate-500">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-emerald-700">8,217</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GATE 2026 -->
+        <div class="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">GATE 2026</span>
+              <span class="font-mono text-xs font-semibold text-amber-700">CSE</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Computer Science &amp; Engineering</h3>
+          </div>
+          <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
+            <div class="rounded-xl bg-amber-50/70 p-3">
+              <p class="text-xs font-medium text-slate-500">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-amber-700">28.72</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-xs font-medium text-slate-500">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-900">32,932</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Qualifications -->
+    <section aria-labelledby="education-heading" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Academic Background</span>
+          <h2 id="education-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+            Educational Qualifications
+          </h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500">M.Tech • B.Tech • 12th (PCM) • 10th</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- M.Tech -->
+        <article class="rounded-2xl border-l-4 border-l-indigo-600 border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Pursuing • 2026</span>
+            <span class="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-800">
+              GATE-based admission, 2026
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-slate-900">M.Tech. (Pursuing)</h3>
+          <p class="mt-1 text-sm font-semibold text-indigo-700">IoT &amp; Sensor Systems</p>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Gyan Ganga Institute of Technology and Sciences, Jabalpur
+          </p>
+        </article>
+
+        <!-- B.Tech -->
+        <article class="rounded-2xl border-l-4 border-l-emerald-600 border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">2021</span>
+            <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+              7.84 CGPA (Honours)
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-slate-900">B.Tech. (ECE)</h3>
+          <p class="mt-1 text-sm font-semibold text-emerald-700">Electronics &amp; Communication Engineering</p>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Annie College, Chhindwara — 7.84 CGPA (Honours), 2021
+          </p>
+        </article>
+
+        <!-- 12th -->
+        <article class="rounded-2xl border-l-4 border-l-sky-600 border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">2017</span>
+            <span class="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-semibold text-sky-800">
+              81%
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-slate-900">12th (PCM)</h3>
+          <p class="mt-1 text-sm font-semibold text-sky-700">Physics, Chemistry, Mathematics</p>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Excellence School, Chhindwara — 81%, 2017
+          </p>
+        </article>
+
+        <!-- 10th -->
+        <article class="rounded-2xl border-l-4 border-l-violet-600 border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-md bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700">2015</span>
+            <span class="rounded-md bg-violet-50 border border-violet-200 px-2.5 py-1 text-xs font-semibold text-violet-800">
+              78%
+            </span>
+          </div>
+          <h3 class="mt-3 text-xl font-bold text-slate-900">10th</h3>
+          <p class="mt-1 text-sm font-semibold text-violet-700">Secondary Education</p>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Excellence School, Chhindwara — 78%, 2015
+          </p>
+        </article>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-slate-600 sm:flex-row sm:text-left sm:px-6 lg:px-8">
+      <div>
+        <span class="font-semibold text-slate-900">Shivam Soni</span> • Full Stack Engineer (Software Engineering)
+      </div>
+      <div class="text-xs text-slate-500">
+        Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
