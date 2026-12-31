@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,200 +13,283 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
             mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
           },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+          },
+          animation: {
+            floatSlow: 'floatSlow 5s ease-in-out infinite',
+          },
         },
       },
     };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    .dot-grid {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .card-lift {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -12px rgba(15, 23, 42, 0.22);
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-amber-50/40 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+<body class="min-h-screen bg-[#f6f8fb] dot-grid text-slate-900 antialiased selection:bg-slate-900 selection:text-amber-300">
 
-  <!-- Top Accent Bar -->
-  <div class="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-sky-500 via-emerald-500 to-amber-500"></div>
+  <!-- Top Dark Accent Strip -->
+  <div class="h-1.5 w-full bg-slate-950 relative overflow-hidden">
+    <div class="h-full w-2/3 bg-gradient-to-r from-indigo-500 via-cyan-400 to-amber-400"></div>
+  </div>
 
-  <!-- Header / Hero Section -->
-  <header class="relative overflow-hidden border-b border-slate-200/80 bg-white/90 backdrop-blur-sm">
-    <div class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl"></div>
+  <!-- Sticky Mobile & Desktop Navigation -->
+  <nav aria-label="Primary" class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 font-mono text-xs font-bold text-amber-400 transition group-hover:scale-105">
+          SS
+        </span>
+        <span class="text-sm font-bold tracking-tight text-slate-900">Shivam Soni</span>
+      </a>
 
-    <div class="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-      <div class="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <div class="flex flex-col gap-5 sm:flex-row sm:items-start max-w-4xl">
-          <img
-            src="https://lh3.googleusercontent.com/a/ACg8ocIZZMVgv_3tGK3v--VQnN2WlxDtsgfhr5opF-SaYh_K0uGyryk=s288-c-no"
-            alt="Shivam Soni profile placeholder"
-            class="h-28 w-28 sm:h-32 sm:w-32 shrink-0 rounded-2xl border-2 border-indigo-200 bg-indigo-50 object-cover shadow-sm"
-          />
-        
-          <div class="max-w-3xl space-y-4">
-            <div class="flex flex-wrap items-center gap-2.5">
-              <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-semibold text-emerald-700">
-                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Currently Working • April 2025 – Present (December 2026)
-              </span>
-              <span class="inline-flex items-center rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
-                Department: Development (CSE)
+      <div class="hidden sm:flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100/80 p-1 text-xs font-semibold">
+        <a href="#experience" class="rounded-full px-3.5 py-1.5 text-slate-700 transition hover:bg-slate-900 hover:text-white">Experience</a>
+        <a href="#gate" class="rounded-full px-3.5 py-1.5 text-slate-700 transition hover:bg-slate-900 hover:text-white">GATE</a>
+        <a href="#education" class="rounded-full px-3.5 py-1.5 text-slate-700 transition hover:bg-slate-900 hover:text-white">Education</a>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-400">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        GGITS • Active
+      </span>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Light Canvas + High-Contrast Dark Card) -->
+  <header class="border-b border-slate-200/90 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+      <div class="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-center">
+
+        <!-- Left Identity Block -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <div class="relative shrink-0 self-start sm:self-center">
+              <img
+                src="https://lh3.googleusercontent.com/a/ACg8ocIZZMVgv_3tGK3v--VQnN2WlxDtsgfhr5opF-SaYh_K0uGyryk=s288-c-no"
+                alt="Shivam Soni profile placeholder"
+                class="h-24 w-24 sm:h-28 sm:w-28 rounded-2xl border-2 border-slate-900 bg-slate-100 object-cover shadow-md"
+              />
+              <span title="Currently Active" class="absolute -bottom-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-slate-950 text-[10px] font-bold text-amber-400">
+                ⚡
               </span>
             </div>
-        
-            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-              Shivam Soni
-            </h1>
-        
-            <p class="text-lg font-semibold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-sky-600 to-teal-600 sm:text-xl">
-              Full Stack Engineer (Software Engineering)
-            </p>
-        
-            <p class="text-base leading-relaxed text-slate-600">
-              Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh
-            </p>
-        
-            <blockquote class="border-l-4 border-amber-400 bg-amber-50/70 py-2.5 px-4 rounded-r-lg text-sm font-medium italic text-slate-700 sm:text-base">
-              “Building Innovative Solutions for a Smarter Tomorrow...”
-            </blockquote>
+
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-950 px-3 py-1 text-xs font-semibold text-white">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                  Apr 2025 – Dec 2026
+                </span>
+                <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
+                  Development (CSE)
+                </span>
+              </div>
+
+              <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+                Shivam Soni
+              </h1>
+
+              <p class="text-base font-bold text-indigo-700 sm:text-xl">
+                Full Stack Engineer <span class="font-medium text-slate-500">(Software Engineering)</span>
+              </p>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base font-medium text-slate-600">
+            Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh
+          </p>
+
+          <blockquote class="relative overflow-hidden rounded-xl bg-slate-950 px-5 py-3.5 text-sm sm:text-base font-medium italic text-slate-100 shadow-sm">
+            <span class="absolute left-0 top-0 h-full w-1.5 bg-amber-400"></span>
+            “Building Innovative Solutions for a Smarter Tomorrow...”
+          </blockquote>
+        </div>
+
+        <!-- Right Dark Role Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="card-lift rounded-2xl bg-slate-950 p-6 text-slate-100 shadow-xl ring-1 ring-slate-800">
+            <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-amber-400">&lt;/&gt; Role Snapshot</span>
+              <span class="rounded-md bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-emerald-300 border border-emerald-500/30">
+                Active Role
+              </span>
+            </div>
+
+            <dl class="space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-400">Designation</dt>
+                <dd class="font-semibold text-white text-right">Full Stack Engineer</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-400">Department</dt>
+                <dd class="font-semibold text-sky-300 text-right">Development (CSE)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-400">Joined</dt>
+                <dd class="font-mono font-semibold text-slate-200 text-right">April 2025</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-slate-400">Tenure</dt>
+                <dd class="font-mono font-semibold text-emerald-300 text-right">Apr 2025 – Dec 2026</dd>
+              </div>
+              <div class="border-t border-slate-800 pt-3">
+                <dt class="text-xs uppercase tracking-wider text-slate-400 mb-1">Organization</dt>
+                <dd class="text-sm font-semibold text-white leading-snug">
+                  Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, MP
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
 
-        <!-- Quick Metadata Card -->
-        <div class="w-full lg:w-80 shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div class="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600">&lt;/&gt; Role Snapshot</span>
-            <span class="rounded bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700 border border-sky-200">Active</span>
-          </div>
-          <dl class="space-y-2.5 text-sm">
-            <div class="flex justify-between gap-2">
-              <dt class="text-slate-500">Designation</dt>
-              <dd class="font-semibold text-slate-800 text-right">Full Stack Engineer</dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-slate-500">Department</dt>
-              <dd class="font-semibold text-indigo-700 text-right">Development (CSE)</dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-slate-500">Joining Date</dt>
-              <dd class="font-semibold text-slate-800 text-right">April 2025</dd>
-            </div>
-            <div class="flex justify-between gap-2">
-              <dt class="text-slate-500">Working Period</dt>
-              <dd class="font-semibold text-emerald-700 text-right">Apr 2025 – Dec 2026</dd>
-            </div>
-            <div class="pt-1 border-t border-slate-100">
-              <dt class="text-xs text-slate-500 mb-0.5">Organization</dt>
-              <dd class="font-semibold text-slate-800 leading-snug">
-                Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, MP
-              </dd>
-            </div>
-          </dl>
-        </div>
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+  <main class="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 lg:px-8">
 
-    <!-- Professional Experience & Responsibilities -->
-    <section aria-labelledby="experience-heading" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+    <!-- 1. Professional Experience & Responsibilities -->
+    <section id="experience" aria-labelledby="experience-heading" class="space-y-6 scroll-mt-16">
+      <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Career &amp; Engineering</span>
-          <h2 id="experience-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-indigo-700">01 / Career &amp; Engineering</span>
+          <h2 id="experience-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             Professional Experience &amp; Responsibilities
           </h2>
         </div>
-        <span class="inline-flex items-center rounded-lg bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-semibold text-indigo-700">
-          GGITS • April 2025 – Present (December 2026)
+        <span class="self-start sm:self-auto rounded-lg bg-slate-900 px-3 py-1.5 font-mono text-xs font-semibold text-amber-300">
+          GGITS • Apr 2025 – Dec 2026
         </span>
       </div>
 
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-        <p class="text-base leading-relaxed text-slate-700">
-          Working as a <strong class="font-semibold text-slate-900">Full Stack Engineer (Software Engineering)</strong> in the
-          <strong class="font-semibold text-indigo-700">Development (CSE)</strong> department at
-          <strong class="font-semibold text-slate-900">Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh</strong>,
+      <div class="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-sm space-y-7">
+        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+          Working as a <strong class="font-bold text-slate-950">Full Stack Engineer (Software Engineering)</strong> in the
+          <strong class="font-bold text-indigo-700">Development (CSE)</strong> department at
+          <strong class="font-bold text-slate-950">Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh</strong>,
           primarily involved in the development, maintenance, deployment, and management of various college software systems and applications.
         </p>
 
         <!-- Key Responsibilities Grid -->
         <div>
-          <h3 class="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Key Responsibilities</h3>
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            <div class="rounded-xl border border-indigo-100 bg-indigo-50/50 p-4 transition hover:border-indigo-300 hover:bg-indigo-50">
-              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">01</div>
-              <h4 class="font-semibold text-slate-900">College ERP Software</h4>
-              <p class="mt-1 text-sm text-slate-600">
+          <h3 class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
+            <span class="h-2 w-2 rounded-full bg-slate-900"></span>
+            Key Responsibilities
+          </h3>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="card-lift rounded-xl bg-slate-950 p-5 text-white shadow-sm">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 font-mono text-xs font-bold text-indigo-300 border border-indigo-400/30">01</span>
+                <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+              </div>
+              <h4 class="text-base font-bold text-white">College ERP Software</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Development and maintenance of college ERP software supporting daily academic and administrative workflows.
               </p>
             </div>
 
-            <div class="rounded-xl border border-sky-100 bg-sky-50/50 p-4 transition hover:border-sky-300 hover:bg-sky-50">
-              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-600 text-white font-bold text-sm">02</div>
-              <h4 class="font-semibold text-slate-900">Live Production Servers</h4>
-              <p class="mt-1 text-sm text-slate-600">
+            <div class="card-lift rounded-xl bg-slate-950 p-5 text-white shadow-sm">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/20 font-mono text-xs font-bold text-cyan-300 border border-cyan-400/30">02</span>
+                <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+              </div>
+              <h4 class="text-base font-bold text-white">Live Production Servers</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Deployment and management of applications on live production servers for reliable institutional operations.
               </p>
             </div>
 
-            <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 transition hover:border-emerald-300 hover:bg-emerald-50">
-              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-sm">03</div>
-              <h4 class="font-semibold text-slate-900">Student Dev &amp; Deployment Training</h4>
-              <p class="mt-1 text-sm text-slate-600">
+            <div class="card-lift rounded-xl bg-slate-950 p-5 text-white shadow-sm">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 font-mono text-xs font-bold text-emerald-300 border border-emerald-400/30">03</span>
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              </div>
+              <h4 class="text-base font-bold text-white">Student Dev &amp; Deployment Training</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Providing practical, production-level software development &amp; deployment training to students.
               </p>
             </div>
 
-            <div class="rounded-xl border border-amber-100 bg-amber-50/60 p-4 transition hover:border-amber-300 hover:bg-amber-50">
-              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500 text-white font-bold text-sm">04</div>
-              <h4 class="font-semibold text-slate-900">Testing &amp; Server Mentorship</h4>
-              <p class="mt-1 text-sm text-slate-600">
+            <div class="card-lift rounded-xl bg-slate-950 p-5 text-white shadow-sm">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/20 font-mono text-xs font-bold text-amber-300 border border-amber-400/30">04</span>
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+              </div>
+              <h4 class="text-base font-bold text-white">Testing &amp; Server Mentorship</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Training students for software testing and live server management with hands-on guidance.
               </p>
             </div>
 
-            <div class="rounded-xl border border-violet-100 bg-violet-50/50 p-4 transition hover:border-violet-300 hover:bg-violet-50 md:col-span-2 lg:col-span-2">
-              <div class="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-600 text-white font-bold text-sm">05</div>
-              <h4 class="font-semibold text-slate-900">Institutional Modules Management</h4>
-              <p class="mt-1 text-sm text-slate-600">
+            <div class="card-lift rounded-xl bg-slate-950 p-5 text-white shadow-sm sm:col-span-2">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20 font-mono text-xs font-bold text-violet-300 border border-violet-400/30">05</span>
+                <span class="h-2 w-2 rounded-full bg-violet-400"></span>
+              </div>
+              <h4 class="text-base font-bold text-white">Institutional Modules Management</h4>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
                 Managing and maintaining various institutional modules across campus operations.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Institutional Modules Showcase -->
-        <div class="pt-2">
-          <h3 class="mb-3 text-sm font-bold uppercase tracking-wider text-slate-500">Managed Institutional Modules</h3>
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="flex items-center gap-3 rounded-xl border border-rose-200/80 bg-gradient-to-r from-rose-50 to-white p-3.5 shadow-2xs">
-              <span class="h-3 w-3 shrink-0 rounded-full bg-rose-500"></span>
+        <!-- Managed Institutional Modules -->
+        <div class="border-t border-slate-100 pt-6">
+          <h3 class="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500">
+            <span class="h-2 w-2 rounded-full bg-indigo-600"></span>
+            Managed Institutional Modules
+          </h3>
+
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="card-lift flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-slate-900 hover:bg-white">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-rose-400">H</span>
               <div>
-                <p class="text-sm font-bold text-slate-900">HRMS</p>
+                <p class="text-sm font-extrabold text-slate-950">HRMS</p>
                 <p class="text-xs text-slate-600">Human Resource Management System</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 rounded-xl border border-cyan-200/80 bg-gradient-to-r from-cyan-50 to-white p-3.5 shadow-2xs">
-              <span class="h-3 w-3 shrink-0 rounded-full bg-cyan-500"></span>
+            <div class="card-lift flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-slate-900 hover:bg-white">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-cyan-400">A</span>
               <div>
-                <p class="text-sm font-bold text-slate-900">Student Attendance</p>
+                <p class="text-sm font-extrabold text-slate-950">Student Attendance</p>
                 <p class="text-xs text-slate-600">Student Attendance Management</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50 to-white p-3.5 shadow-2xs">
-              <span class="h-3 w-3 shrink-0 rounded-full bg-teal-500"></span>
+            <div class="card-lift flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-slate-900 hover:bg-white">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-emerald-400">C</span>
               <div>
-                <p class="text-sm font-bold text-slate-900">Admission &amp; Counselling</p>
+                <p class="text-sm font-extrabold text-slate-950">Admission &amp; Counselling</p>
                 <p class="text-xs text-slate-600">Admissions &amp; Counselling Workflow</p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3 rounded-xl border border-purple-200/80 bg-gradient-to-r from-purple-50 to-white p-3.5 shadow-2xs">
-              <span class="h-3 w-3 shrink-0 rounded-full bg-purple-500"></span>
+            <div class="card-lift flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 hover:border-slate-900 hover:bg-white">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-900 font-mono text-xs font-bold text-amber-400">P</span>
               <div>
-                <p class="text-sm font-bold text-slate-900">Permissions &amp; Access</p>
+                <p class="text-sm font-extrabold text-slate-950">Permissions &amp; Access</p>
                 <p class="text-xs text-slate-600">Staff Permissions &amp; Access Control Management</p>
               </div>
             </div>
@@ -215,172 +298,186 @@
       </div>
     </section>
 
-    <!-- GATE Examination Qualifications -->
-    <section aria-labelledby="gate-heading" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+    <!-- 2. GATE Examination Qualifications -->
+    <section id="gate" aria-labelledby="gate-heading" class="space-y-6 scroll-mt-16">
+      <div class="flex flex-col gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">National Competitive Exams</span>
-          <h2 id="gate-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-700">02 / National Competitive Exams</span>
+          <h2 id="gate-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             GATE Examination Qualifications
           </h2>
         </div>
-        <p class="text-xs font-medium text-slate-500">
-          GATE 2024 – DSAI | GATE 2025 – CSE | GATE 2026 – CSE
-        </p>
+
+        <!-- Interactive Filter Pills -->
+        <div role="group" aria-label="Filter GATE attempts" class="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1 shadow-2xs">
+          <button type="button" data-gate-filter="ALL" class="gate-btn active rounded-lg bg-slate-950 px-3 py-1.5 font-mono text-xs font-bold text-white transition">
+            All (3)
+          </button>
+          <button type="button" data-gate-filter="DSAI" class="gate-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+            DSAI
+          </button>
+          <button type="button" data-gate-filter="CSE" class="gate-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+            CSE
+          </button>
+        </div>
       </div>
 
-      <!-- Summary Banner -->
-      <div class="grid grid-cols-1 gap-4 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-amber-50 via-white to-indigo-50 p-5 sm:grid-cols-3 shadow-sm">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Exams Qualified / Attempted</p>
-          <p class="mt-1 font-mono text-lg font-bold text-slate-900">2024 (DSAI) • 2025 (CSE) • 2026 (CSE)</p>
+      <!-- High-Contrast Dark Summary Strip -->
+      <div class="grid grid-cols-1 gap-4 rounded-2xl bg-slate-950 p-5 sm:p-6 text-white sm:grid-cols-3 shadow-lg ring-1 ring-slate-800">
+        <div class="border-b border-slate-800 pb-3 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Exams Qualified / Attempted</p>
+          <p class="mt-1.5 font-mono text-base sm:text-lg font-bold text-amber-300">2024 (DSAI) • 2025 (CSE) • 2026 (CSE)</p>
         </div>
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Marks (2024 / 2025 / 2026)</p>
-          <p class="mt-1 font-mono text-lg font-bold text-indigo-700">35.00 / 41.65 / 28.72</p>
+        <div class="border-b border-slate-800 pb-3 sm:border-b-0 sm:border-r sm:pb-0 sm:px-4">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">Marks (2024 / 2025 / 2026)</p>
+          <p class="mt-1.5 font-mono text-lg sm:text-xl font-extrabold text-sky-300">35.00 / 41.65 / 28.72</p>
         </div>
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">All India Rank (2024 / 2025 / 2026)</p>
-          <p class="mt-1 font-mono text-lg font-bold text-emerald-700">7,686 / 8,217 / 32,932</p>
+        <div class="sm:pl-4">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">All India Rank (2024 / 2025 / 2026)</p>
+          <p class="mt-1.5 font-mono text-lg sm:text-xl font-extrabold text-emerald-300">7,686 / 8,217 / 32,932</p>
         </div>
       </div>
 
       <!-- Individual GATE Cards -->
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         <!-- GATE 2024 -->
-        <div class="rounded-2xl border border-sky-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <div data-paper="DSAI" class="gate-card card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-800">GATE 2024</span>
-              <span class="font-mono text-xs font-semibold text-sky-600">DSAI</span>
+              <span class="rounded-full bg-slate-950 px-3 py-1 font-mono text-xs font-bold text-sky-300">GATE 2024</span>
+              <span class="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-0.5 font-mono text-xs font-bold text-sky-800">DSAI</span>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">Data Science &amp; Artificial Intelligence</h3>
+            <h3 class="mt-4 text-lg font-extrabold text-slate-950">Data Science &amp; Artificial Intelligence</h3>
           </div>
           <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-            <div class="rounded-xl bg-sky-50/70 p-3">
-              <p class="text-xs font-medium text-slate-500">Marks</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-sky-700">35.00</p>
+            <div class="rounded-xl bg-slate-950 p-3.5 text-white">
+              <p class="font-mono text-[11px] text-slate-400">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-sky-300">35.00</p>
             </div>
-            <div class="rounded-xl bg-slate-50 p-3">
-              <p class="text-xs font-medium text-slate-500">AIR</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-900">7,686</p>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-mono text-[11px] text-slate-500">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-950">7,686</p>
             </div>
           </div>
         </div>
 
         <!-- GATE 2025 -->
-        <div class="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm flex flex-col justify-between ring-1 ring-indigo-100">
+        <div data-paper="CSE" class="gate-card card-lift rounded-2xl border-2 border-slate-900 bg-white p-6 shadow-md flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">GATE 2025</span>
-              <span class="font-mono text-xs font-semibold text-indigo-600">CSE</span>
+              <span class="rounded-full bg-slate-950 px-3 py-1 font-mono text-xs font-bold text-amber-300">GATE 2025</span>
+              <span class="rounded-md bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-800">CSE</span>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">Computer Science &amp; Engineering</h3>
+            <h3 class="mt-4 text-lg font-extrabold text-slate-950">Computer Science &amp; Engineering</h3>
           </div>
           <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-            <div class="rounded-xl bg-indigo-50/70 p-3">
-              <p class="text-xs font-medium text-slate-500">Marks</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-indigo-700">41.65</p>
+            <div class="rounded-xl bg-slate-950 p-3.5 text-white">
+              <p class="font-mono text-[11px] text-slate-400">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-amber-300">41.65</p>
             </div>
-            <div class="rounded-xl bg-emerald-50/70 p-3">
-              <p class="text-xs font-medium text-slate-500">AIR</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-emerald-700">8,217</p>
+            <div class="rounded-xl bg-slate-900 p-3.5 text-white">
+              <p class="font-mono text-[11px] text-slate-400">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-emerald-300">8,217</p>
             </div>
           </div>
         </div>
 
         <!-- GATE 2026 -->
-        <div class="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+        <div data-paper="CSE" class="gate-card card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between">
-              <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">GATE 2026</span>
-              <span class="font-mono text-xs font-semibold text-amber-700">CSE</span>
+              <span class="rounded-full bg-slate-950 px-3 py-1 font-mono text-xs font-bold text-slate-200">GATE 2026</span>
+              <span class="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-0.5 font-mono text-xs font-bold text-amber-800">CSE</span>
             </div>
-            <h3 class="mt-4 text-lg font-bold text-slate-900">Computer Science &amp; Engineering</h3>
+            <h3 class="mt-4 text-lg font-extrabold text-slate-950">Computer Science &amp; Engineering</h3>
           </div>
           <div class="mt-6 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-            <div class="rounded-xl bg-amber-50/70 p-3">
-              <p class="text-xs font-medium text-slate-500">Marks</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-amber-700">28.72</p>
+            <div class="rounded-xl bg-slate-950 p-3.5 text-white">
+              <p class="font-mono text-[11px] text-slate-400">Marks</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-amber-300">28.72</p>
             </div>
-            <div class="rounded-xl bg-slate-50 p-3">
-              <p class="text-xs font-medium text-slate-500">AIR</p>
-              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-900">32,932</p>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p class="font-mono text-[11px] text-slate-500">AIR</p>
+              <p class="mt-0.5 font-mono text-xl font-extrabold text-slate-950">32,932</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Educational Qualifications -->
-    <section aria-labelledby="education-heading" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-slate-200 pb-3">
+    <!-- 3. Educational Qualifications -->
+    <section id="education" aria-labelledby="education-heading" class="space-y-6 scroll-mt-16">
+      <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Academic Background</span>
-          <h2 id="education-heading" class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <span class="font-mono text-xs font-bold uppercase tracking-widest text-emerald-700">03 / Academic Background</span>
+          <h2 id="education-heading" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
             Educational Qualifications
           </h2>
         </div>
-        <span class="text-xs font-medium text-slate-500">M.Tech • B.Tech • 12th (PCM) • 10th</span>
+        <span class="font-mono text-xs font-semibold text-slate-500">M.Tech • B.Tech • 12th (PCM) • 10th</span>
       </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         <!-- M.Tech -->
-        <article class="rounded-2xl border-l-4 border-l-indigo-600 border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Pursuing • 2026</span>
-            <span class="rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-amber-800">
+        <article class="card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm relative overflow-hidden">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-slate-950"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-2">
+            <span class="rounded-md bg-slate-950 px-2.5 py-1 font-mono text-xs font-bold text-amber-300">Pursuing • 2026</span>
+            <span class="rounded-md bg-slate-900 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
               GATE-based admission, 2026
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-slate-900">M.Tech. (Pursuing)</h3>
-          <p class="mt-1 text-sm font-semibold text-indigo-700">IoT &amp; Sensor Systems</p>
-          <p class="mt-1.5 text-sm text-slate-600">
+          <h3 class="mt-3.5 pl-2 text-xl font-extrabold text-slate-950">M.Tech. (Pursuing)</h3>
+          <p class="mt-1 pl-2 text-sm font-bold text-indigo-700">IoT &amp; Sensor Systems</p>
+          <p class="mt-1.5 pl-2 text-sm text-slate-600">
             Gyan Ganga Institute of Technology and Sciences, Jabalpur
           </p>
         </article>
 
         <!-- B.Tech -->
-        <article class="rounded-2xl border-l-4 border-l-emerald-600 border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">2021</span>
-            <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-800">
+        <article class="card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm relative overflow-hidden">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-emerald-600"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-2">
+            <span class="rounded-md bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-white">2021</span>
+            <span class="rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-mono text-xs font-bold text-emerald-800">
               7.84 CGPA (Honours)
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-slate-900">B.Tech. (ECE)</h3>
-          <p class="mt-1 text-sm font-semibold text-emerald-700">Electronics &amp; Communication Engineering</p>
-          <p class="mt-1.5 text-sm text-slate-600">
+          <h3 class="mt-3.5 pl-2 text-xl font-extrabold text-slate-950">B.Tech. (ECE)</h3>
+          <p class="mt-1 pl-2 text-sm font-bold text-emerald-700">Electronics &amp; Communication Engineering</p>
+          <p class="mt-1.5 pl-2 text-sm text-slate-600">
             Annie College, Chhindwara — 7.84 CGPA (Honours), 2021
           </p>
         </article>
 
         <!-- 12th -->
-        <article class="rounded-2xl border-l-4 border-l-sky-600 border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700">2017</span>
-            <span class="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-1 text-xs font-semibold text-sky-800">
+        <article class="card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm relative overflow-hidden">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-sky-600"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-2">
+            <span class="rounded-md bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-white">2017</span>
+            <span class="rounded-md bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono text-xs font-bold text-sky-800">
               81%
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-slate-900">12th (PCM)</h3>
-          <p class="mt-1 text-sm font-semibold text-sky-700">Physics, Chemistry, Mathematics</p>
-          <p class="mt-1.5 text-sm text-slate-600">
+          <h3 class="mt-3.5 pl-2 text-xl font-extrabold text-slate-950">12th (PCM)</h3>
+          <p class="mt-1 pl-2 text-sm font-bold text-sky-700">Physics, Chemistry, Mathematics</p>
+          <p class="mt-1.5 pl-2 text-sm text-slate-600">
             Excellence School, Chhindwara — 81%, 2017
           </p>
         </article>
 
         <!-- 10th -->
-        <article class="rounded-2xl border-l-4 border-l-violet-600 border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="rounded-md bg-violet-50 px-2.5 py-1 text-xs font-bold text-violet-700">2015</span>
-            <span class="rounded-md bg-violet-50 border border-violet-200 px-2.5 py-1 text-xs font-semibold text-violet-800">
+        <article class="card-lift rounded-2xl border border-slate-200 bg-white p-6 shadow-sm relative overflow-hidden">
+          <div class="absolute inset-y-0 left-0 w-1.5 bg-violet-600"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pl-2">
+            <span class="rounded-md bg-slate-900 px-2.5 py-1 font-mono text-xs font-bold text-white">2015</span>
+            <span class="rounded-md bg-violet-50 border border-violet-200 px-2.5 py-1 font-mono text-xs font-bold text-violet-800">
               78%
             </span>
           </div>
-          <h3 class="mt-3 text-xl font-bold text-slate-900">10th</h3>
-          <p class="mt-1 text-sm font-semibold text-violet-700">Secondary Education</p>
-          <p class="mt-1.5 text-sm text-slate-600">
+          <h3 class="mt-3.5 pl-2 text-xl font-extrabold text-slate-950">10th</h3>
+          <p class="mt-1 pl-2 text-sm font-bold text-violet-700">Secondary Education</p>
+          <p class="mt-1.5 pl-2 text-sm text-slate-600">
             Excellence School, Chhindwara — 78%, 2015
           </p>
         </article>
@@ -389,17 +486,47 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm text-slate-600 sm:flex-row sm:text-left sm:px-6 lg:px-8">
+  <!-- Dark Contrast Footer -->
+  <footer class="border-t border-slate-800 bg-slate-950 text-slate-300">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center text-sm sm:flex-row sm:text-left sm:px-6 lg:px-8">
       <div>
-        <span class="font-semibold text-slate-900">Shivam Soni</span> • Full Stack Engineer (Software Engineering)
+        <span class="font-bold text-white">Shivam Soni</span>
+        <span class="mx-2 text-slate-600">•</span>
+        <span class="text-amber-300 font-medium">Full Stack Engineer (Software Engineering)</span>
       </div>
-      <div class="text-xs text-slate-500">
+      <div class="text-xs text-slate-400">
         Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur, Madhya Pradesh
       </div>
     </div>
   </footer>
+
+  <!-- Lightweight Interactive Filter Script for GATE Cards -->
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.gate-btn');
+      const cards = document.querySelectorAll('.gate-card');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-gate-filter');
+
+          buttons.forEach((b) => {
+            b.className = 'gate-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-slate-700 hover:bg-slate-100 transition';
+          });
+          btn.className = 'gate-btn rounded-lg bg-slate-950 px-3 py-1.5 font-mono text-xs font-bold text-white transition';
+
+          cards.forEach((card) => {
+            const paper = card.getAttribute('data-paper');
+            if (filter === 'ALL' || paper === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
